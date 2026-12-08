@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Questions for the Mayor: Nishinomiya</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(160deg,#fef6e4,#e0f4ff);margin:0;color:#1d2433;line-height:1.55}
+main{max-width:780px;margin:0 auto;padding:20px}
+h1{font-size:1.8rem;margin:.3em 0;color:#1d4ed8}
+.card{background:#fff;border-radius:18px;padding:24px 22px;margin:12px 0;box-shadow:0 4px 12px rgba(0,0,0,.08);min-height:320px;box-sizing:border-box}
+.q{font-size:1.7rem;line-height:1.35;font-weight:700;margin:0 0 18px}
+.ja{font-size:1rem;line-height:1.7;color:#4a5568;margin:0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.nav button{font:inherit;font-weight:700;border:none;border-radius:14px;background:#ffb703;color:#1d2433;padding:10px 16px;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+#count{font-weight:700}
+.back{display:inline-block;margin-top:12px;background:#8ecae6;color:#1d2433;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:700}
+.note{font-size:.9rem;color:#4a5568;margin-top:24px}
+</style>
+<script src="accessibility.js"></script>
+</head>
+<body>
+<main>
+<h1>📝 Questions for the Mayor</h1>
+<p class="muted">These questions were written by Grade 3 students. Use the buttons or the arrow keys to move between questions.</p>
+<div class="card" id="deck">
+  <section class="slide" hidden><h2 class="q">1. Why did you decide to become a mayor, and do you feel it was the right career choice?</h2><p class="ja">なぜ市長（しちょう）になろうと思（おも）ったのですか？また、それが正（ただ）しい職業（しょくぎょう）の選択（せんたく）だったと感（かん）じていますか？</p></section>
+  <section class="slide" hidden><h2 class="q">2. What does a typical day as a mayor look like, and what is your favorite part of your job?</h2><p class="ja">市長（しちょう）としての典型的（てんけいてき）な1日（いちにち）はどのようなスケジュールですか？また、仕事（しごと）の中（なか）で一番（いちばん）好（す）きな部分（ぶぶん）は何（なに）ですか？</p></section>
+  <section class="slide" hidden><h2 class="q">3. What is the most challenging part of being a mayor, and how do you handle those challenges?</h2><p class="ja">市長（しちょう）を務（つと）める上（うえ）で最（もっと）も大変（たいへん）なことは何（なに）ですか？また、それらの課題（かだい）にどのように対応（たいおう）していますか？</p></section>
+  <section class="slide" hidden><h2 class="q">4. How do you work with the people in your office and other mayors to help your community?</h2><p class="ja">地域社会（ちいきしゃかい）を助（たす）けるために、市役所（しやくしょ）の職員（しょくいん）や他（ほか）の市長（しちょう）とどのように協力（きょうりょく）していますか？</p></section>
+  <section class="slide" hidden><h2 class="q">5. Do you ever speak with the Prime Minister or other government leaders? What do you talk about?</h2><p class="ja">内閣総理大臣（ないかくそうりだいじん）や国（くに）のリーダーたちと話（はな）すことはありますか？どのようなことを話（はな）しますか？</p></section>
+  <section class="slide" hidden><h2 class="q">6. How do you decide which rules and decisions are best for Nishinomiya? Do you work with other people to make these decisions?</h2><p class="ja">西宮市（にしのみやし）にとってどのようなルールや決定（けってい）が最適（さいてき）かをどのように判断（はんだん）していますか？他（ほか）の人（ひと）たちと協力（きょうりょく）して意思決定（いしけってい）を行（おこな）っていますか？</p></section>
+  <section class="slide" hidden><h2 class="q">7. Can you create special rules just for Nishinomiya, or do you have to follow rules made by the national government?</h2><p class="ja">西宮市（にしのみやし）だけの特別（とくべつ）なルールを作（つく）ることができますか？それとも国（くに）が作（つく）ったルールに従（したが）わなければなりませんか？</p></section>
+  <section class="slide" hidden><h2 class="q">8. How do you know if the decisions you make are helping the people in your city?</h2><p class="ja">自分（じぶん）の決断（けつだん）が市民（しみん）の役（やく）に立（た）っているかどうかを、どのようにして知（し）りますか？</p></section>
+  <section class="slide" hidden><h2 class="q">9. What do you do when people disagree with your decisions?</h2><p class="ja">自分（じぶん）の決定（けってい）に対（たい）して人々（ひとびと）から反対意見（はんたいいけん）が出（で）たとき、どのように対応（たいおう）しますか？</p></section>
+  <section class="slide" hidden><h2 class="q">10. What do you think would happen if a country only had a Prime Minister and no local mayors?</h2><p class="ja">もし国（くに）に総理大臣（そうりだいじん）しかおらず地方（ちほう）の市長（しちょう）がいなかったら、どうなると思（おも）いますか？</p></section>
+  <section class="slide" hidden><h2 class="q">11. What qualities do you think make a good mayor, and what advice would you give someone who wants to become a leader?</h2><p class="ja">良（よ）い市長（しちょう）になるためにはどのような資質（ししつ）が必要（ひつよう）だと思（おも）いますか？また、リーダーを目指（めざ）す人（ひと）にどのようなアドバイスをしますか？</p></section>
+  <section class="slide" hidden><h2 class="q">12. What languages do you speak, and what do you enjoy doing outside of work?</h2><p class="ja">何語（なんご）を話（はな）せますか？また、仕事（しごと）以外（いがい）ではどのようなことをして過（す）ごすのが好（す）きですか？</p></section>
+</div>
+<div class="nav">
+  <button id="prev" type="button">← Back</button>
+  <span id="count"></span>
+  <button id="next" type="button">Next →</button>
+</div>
+<a class="back" href="nishinomiya.html">🗺️ Back to Nishinomiya</a>
+<p class="note">Made with Claude AI for educational purposes. No information is obtained from the students.</p>
+</main>
+<script>
+(function () {
+  var slides = document.querySelectorAll("#deck .slide");
+  var i = 0;
+  var count = document.getElementById("count");
+  var prev = document.getElementById("prev");
+  var next = document.getElementById("next");
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.hidden = k !== i; });
+    count.textContent = (i + 1) + " / " + slides.length;
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+  }
+  prev.addEventListener("click", function () { show(i - 1); });
+  next.addEventListener("click", function () { show(i + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") show(i + 1);
+    if (e.key === "ArrowLeft") show(i - 1);
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
