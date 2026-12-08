@@ -17,13 +17,25 @@ h1{font-size:1.8rem;margin:.3em 0;color:#1d4ed8}
 #count{font-weight:700}
 .back{display:inline-block;margin-top:12px;background:#8ecae6;color:#1d2433;padding:10px 16px;border-radius:14px;text-decoration:none;font-weight:700}
 .note{font-size:.9rem;color:#4a5568;margin-top:24px}
+#present{font:inherit;font-weight:700;border:none;border-radius:14px;background:#06d6a0;color:#1d2433;padding:10px 16px;cursor:pointer;margin:8px 0}
+/* Presentation mode: large text for projecting on a screen */
+body.present{background:#fff;color:#1d2433}
+body.present main{max-width:none;padding:0}
+body.present h1,body.present .intro-text,body.present .nav-wrap,body.present .back,body.present .note,body.present #present{display:none}
+body.present .card{margin:0;border-radius:0;box-shadow:none;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 8vw;box-sizing:border-box}
+body.present .q{font-size:clamp(2.2rem,4.6vw,5.2rem);line-height:1.25;margin:0 0 4vh}
+body.present .ja{font-size:clamp(1.2rem,2.2vw,2.4rem);line-height:1.6;color:#4a5568}
+body.present .present-bar{display:flex;position:fixed;bottom:0;left:0;right:0;justify-content:space-between;align-items:center;padding:10px 16px;background:rgba(255,255,255,.92)}
+.present-bar{display:none}
+body.present .present-bar button{font-size:1.2rem}
 </style>
 <script src="accessibility.js"></script>
 </head>
 <body>
 <main>
 <h1>📝 Questions for the Mayor</h1>
-<p class="muted">These questions were written by Grade 3 students. Use the buttons or the arrow keys to move between questions.</p>
+<p class="muted intro-text">These questions were written by Grade 3 students. Use the buttons or the arrow keys to move between questions.</p>
+<button id="present" type="button">🖥️ Presentation mode</button>
 <div class="card" id="deck">
   <section class="slide" hidden><h2 class="q">1. Why did you decide to become a mayor, and do you feel it was the right career choice?</h2><p class="ja">なぜ市長（しちょう）になろうと思（おも）ったのですか？また、それが正（ただ）しい職業（しょくぎょう）の選択（せんたく）だったと感（かん）じていますか？</p></section>
   <section class="slide" hidden><h2 class="q">2. What does a typical day as a mayor look like, and what is your favorite part of your job?</h2><p class="ja">市長（しちょう）としての典型的（てんけいてき）な1日（いちにち）はどのようなスケジュールですか？また、仕事（しごと）の中（なか）で一番（いちばん）好（す）きな部分（ぶぶん）は何（なに）ですか？</p></section>
@@ -38,11 +50,12 @@ h1{font-size:1.8rem;margin:.3em 0;color:#1d4ed8}
   <section class="slide" hidden><h2 class="q">11. What qualities do you think make a good mayor, and what advice would you give someone who wants to become a leader?</h2><p class="ja">良（よ）い市長（しちょう）になるためにはどのような資質（ししつ）が必要（ひつよう）だと思（おも）いますか？また、リーダーを目指（めざ）す人（ひと）にどのようなアドバイスをしますか？</p></section>
   <section class="slide" hidden><h2 class="q">12. What languages do you speak, and what do you enjoy doing outside of work?</h2><p class="ja">何語（なんご）を話（はな）せますか？また、仕事（しごと）以外（いがい）ではどのようなことをして過（す）ごすのが好（す）きですか？</p></section>
 </div>
-<div class="nav">
+<div class="nav nav-wrap">
   <button id="prev" type="button">← Back</button>
   <span id="count"></span>
   <button id="next" type="button">Next →</button>
 </div>
+<div class="present-bar"><button id="pres-prev" type="button">←</button><span id="pres-count"></span><button id="pres-next" type="button">→</button><button id="pres-exit" type="button">Exit ✕</button></div>
 <a class="back" href="nishinomiya.html">🗺️ Back to Nishinomiya</a>
 <p class="note">Made with Claude AI for educational purposes. No information is obtained from the students.</p>
 </main>
@@ -53,7 +66,8 @@ h1{font-size:1.8rem;margin:.3em 0;color:#1d4ed8}
   var count = document.getElementById("count");
   var prev = document.getElementById("prev");
   var next = document.getElementById("next");
-  function show(n) {
+  var show;
+  show = function (n) {
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach(function (s, k) { s.hidden = k !== i; });
     count.textContent = (i + 1) + " / " + slides.length;
@@ -66,6 +80,31 @@ h1{font-size:1.8rem;margin:.3em 0;color:#1d4ed8}
     if (e.key === "ArrowRight") show(i + 1);
     if (e.key === "ArrowLeft") show(i - 1);
   });
+  // Presentation mode: full screen, large text, easy to read from a distance.
+  var body = document.body;
+  var presentBtn = document.getElementById("present");
+  var presPrev = document.getElementById("pres-prev");
+  var presNext = document.getElementById("pres-next");
+  var presExit = document.getElementById("pres-exit");
+  var presCount = document.getElementById("pres-count");
+  function setPresent(on) {
+    body.classList.toggle("present", on);
+    if (on) {
+      var el = document.documentElement;
+      if (el.requestFullscreen) { el.requestFullscreen().catch(function () {}); }
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(function () {});
+    }
+  }
+  presentBtn.addEventListener("click", function () { setPresent(true); });
+  presExit.addEventListener("click", function () { setPresent(false); });
+  presPrev.addEventListener("click", function () { show(i - 1); });
+  presNext.addEventListener("click", function () { show(i + 1); });
+  document.addEventListener("fullscreenchange", function () {
+    if (!document.fullscreenElement) { body.classList.remove("present"); }
+  });
+  var origShow = show;
+  show = function (n) { origShow(n); presCount.textContent = (i + 1) + " / " + slides.length; };
   show(0);
 })();
 </script>
